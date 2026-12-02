@@ -31,7 +31,7 @@ LangGraph StateGraph
 
 ```bash
 uv sync
-echo "OPENAI_API_KEY=sk-..." > .env
+echo "OPENROUTER_API_KEY=sk-or-..." > .env   # model: mistralai/ministral-3b-2512 (override with OPENROUTER_MODEL); OPENAI_API_KEY is the gpt-4o-mini fallback
 ```
 
 ## Running
