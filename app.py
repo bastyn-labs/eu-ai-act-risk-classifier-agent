@@ -1,4 +1,5 @@
 import json
+import os
 from typing import Annotated, Literal
 
 from dotenv import load_dotenv
@@ -41,7 +42,20 @@ class ClassifierState(TypedDict):
     confidence: float
 
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "mistralai/ministral-3b-2512")
+
+# OpenRouter (default model: mistralai/ministral-3b-2512) takes priority over
+# OpenAI when OPENROUTER_API_KEY is set; OpenAI gpt-4o-mini is the fallback.
+if OPENROUTER_API_KEY:
+    llm = ChatOpenAI(
+        model=OPENROUTER_MODEL,
+        api_key=OPENROUTER_API_KEY,
+        base_url="https://openrouter.ai/api/v1",
+        temperature=0,
+    )
+else:
+    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
 RISK_CATEGORIES = ["prohibited", "high_risk", "limited_risk", "minimal_risk"]
 
